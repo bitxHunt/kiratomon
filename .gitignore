@@ -1,0 +1,14 @@
+# Env
+.env*
+!.env*.example
+
+# Dependencies and builds
+node_modules/
+dist/
+*.tsbuildinfo
+server/src/generated/
+
+# Local notes
+docs/
+.superpowers/
+.impeccable/
