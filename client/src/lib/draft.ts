@@ -1,6 +1,6 @@
 import { cardSchema, defaultCard, type Card } from "shared";
 
-const KEY = "foilpals:draft";
+const KEY = "kiratomo:draft";
 
 export function loadDraft(): Card {
   try {
