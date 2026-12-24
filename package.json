@@ -1,0 +1,28 @@
+{
+  "name": "foilpals",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "dev": "pnpm --filter shared build && pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "test": "pnpm --filter shared build && pnpm -r test",
+    "typecheck": "pnpm --filter shared build && pnpm -r typecheck",
+    "lint": "oxlint --deny-warnings",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "oxlint": "^1.99.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
