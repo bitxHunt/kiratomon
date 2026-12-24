@@ -27,7 +27,7 @@ export function CardFace({ card, ref }: CardFaceProps) {
   return (
     <div
       ref={ref}
-      className="relative overflow-hidden rounded-[20px] font-display"
+      className="relative overflow-hidden rounded-[20px] font-card"
       style={{
         width: CARD_WIDTH,
         height: CARD_HEIGHT,

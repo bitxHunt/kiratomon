@@ -14,7 +14,7 @@ export function App() {
   return (
     <>
       <RouterProvider router={router} />
-      <Toaster theme="dark" position="top-center" />
+      <Toaster theme="light" position="top-center" />
     </>
   );
 }

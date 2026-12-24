@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="border-t border-line py-8 first:border-t-0 first:pt-0">
-      <h2 className="mb-5 font-display text-2xl font-bold tracking-tight">{title}</h2>
+    <section className="rounded-md border-3 border-ink bg-panel p-5 sm:p-7">
+      <h2 className="mb-5 font-comic text-3xl tracking-wide">{title}</h2>
       <div className="space-y-5">{children}</div>
     </section>
   );

@@ -11,7 +11,7 @@ export function EnergyCost({ value, onChange }: EnergyCostProps) {
 
   return (
     <fieldset>
-      <legend className="mb-1.5 text-sm text-muted">Energy cost</legend>
+      <legend className="mb-1.5 text-sm font-medium">Energy cost</legend>
       <div className="flex min-h-11 flex-wrap items-center gap-1">
         {value.map((type, index) => (
           <button
@@ -30,7 +30,7 @@ export function EnergyCost({ value, onChange }: EnergyCostProps) {
             aria-label="Add energy"
             value=""
             onChange={(event) => onChange([...value, event.target.value as CardType])}
-            className="h-10 rounded-lg border border-line bg-panel px-2 text-sm capitalize"
+            className="h-10 rounded-md border-2 border-ink bg-panel px-2 text-sm capitalize"
           >
             <option value="" disabled>
               Add energy

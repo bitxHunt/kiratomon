@@ -37,7 +37,7 @@ export function PictureSection() {
 
   return (
     <Section title="Picture">
-      <label className="flex min-h-24 cursor-pointer items-center justify-center gap-3 rounded-lg border border-dashed border-muted px-4 font-semibold transition-colors focus-within:outline-2 focus-within:outline-paper hover:border-paper hover:bg-panel">
+      <label className="flex min-h-24 cursor-pointer items-center justify-center gap-3 rounded-md border-3 border-dashed border-ink px-4 font-semibold transition-colors focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-accent hover:bg-accent-soft">
         <ImagePlus size={20} aria-hidden />
         {loading ? "Opening picture" : url ? "Change picture" : "Choose a picture"}
         <input
@@ -56,7 +56,7 @@ export function PictureSection() {
               <Field key={name} label={label}>
                 <input
                   type="range"
-                  className="h-11 w-full accent-paper"
+                  className="h-11 w-full accent-accent"
                   {...range}
                   {...register(name, { valueAsNumber: true })}
                 />
