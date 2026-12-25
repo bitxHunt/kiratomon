@@ -1,4 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { EditorPage } from "@/features/editor/editor-page";
+import { LandingPage } from "@/features/landing/landing-page";
 
-export const Route = createFileRoute("/")({ component: EditorPage });
+export const Route = createFileRoute("/")({ component: LandingPage });

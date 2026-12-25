@@ -46,7 +46,7 @@ export function CardStage({ children }: { children: ReactNode }) {
       >
         <div
           ref={tilt}
-          className="transition-transform duration-200 ease-out"
+          className="rounded-[5%/3.5%] shadow-[0_10px_28px_rgb(22_19_28/0.35)] transition-transform duration-200 ease-out"
           style={{ width: CARD_WIDTH * scale, height: CARD_HEIGHT * scale }}
         >
           <div className="origin-top-left" style={{ transform: `scale(${scale})` }}>

@@ -2,7 +2,7 @@ import clsx from "clsx";
 import type { ComponentProps, ReactNode } from "react";
 
 const CONTROL =
-  "w-full rounded-lg border border-line bg-panel px-3 py-2.5 text-base text-paper transition-colors hover:border-muted focus-visible:border-paper aria-invalid:border-danger";
+  "w-full rounded-md border-2 border-ink bg-panel px-3 py-2.5 text-base transition-colors hover:border-accent aria-invalid:border-danger";
 
 interface FieldProps {
   label: string;
@@ -11,18 +11,20 @@ interface FieldProps {
   children: ReactNode;
 }
 
-/** A label wrapped around its control, so they are linked without needing ids. */
+/** The label wraps its control, so they are linked without needing ids. */
 export function Field({ label, error, className, children }: FieldProps) {
   return (
-    <label className={clsx("block", className)}>
-      <span className="mb-1.5 block text-sm text-muted">{label}</span>
-      {children}
+    <div className={className}>
+      <label className="block">
+        <span className="mb-1.5 block text-sm font-medium">{label}</span>
+        {children}
+      </label>
       {error && (
-        <span role="alert" className="mt-1.5 block text-sm text-danger">
+        <p role="alert" className="mt-1.5 text-sm text-danger">
           {error}
-        </span>
+        </p>
       )}
-    </label>
+    </div>
   );
 }
 

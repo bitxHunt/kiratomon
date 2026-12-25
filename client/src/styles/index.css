@@ -1,27 +1,34 @@
 @import "tailwindcss";
 @import "@fontsource-variable/bricolage-grotesque/standard.css";
 @import "@fontsource-variable/instrument-sans/standard.css";
+@import "@fontsource/bangers/400.css";
+@import "@fontsource/comic-neue/700.css";
+@import "./comic.css";
 @import "./foil.css";
 
 @theme {
-  --font-display: "Bricolage Grotesque Variable", sans-serif;
+  --font-card: "Bricolage Grotesque Variable", sans-serif;
+  --font-comic: "Bangers", sans-serif;
+  --font-speech: "Comic Neue", sans-serif;
   --font-sans: "Instrument Sans Variable", sans-serif;
 
-  --color-ink: #0c0c0e;
-  --color-panel: #151518;
-  --color-line: #2c2c31;
-  --color-paper: #f4f1ea;
-  --color-muted: #a3a09a;
-  --color-danger: #ff9b8a;
+  --color-ink: #16131c;
+  --color-page: #f6f3ea;
+  --color-panel: #ffffff;
+  --color-muted: #595463;
+  --color-accent: #6b35d9;
+  --color-accent-soft: #e4d9fb;
+  --color-danger: #b3261e;
 }
 
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
+    scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-ink font-sans text-paper antialiased;
+    @apply bg-page font-sans text-ink antialiased;
   }
 
   button,
@@ -32,15 +39,20 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-paper;
+    @apply outline-3 outline-offset-2 outline-accent;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
   }
 }

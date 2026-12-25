@@ -1,26 +1,28 @@
 import clsx from "clsx";
 import type { ComponentProps } from "react";
 
-interface ButtonProps extends ComponentProps<"button"> {
-  variant?: "solid" | "outline" | "quiet";
-}
+export type ButtonVariant = "solid" | "outline" | "quiet";
 
-const VARIANTS = {
-  solid: "bg-paper px-5 text-ink hover:bg-white",
-  outline: "border border-line px-4 hover:border-paper",
-  quiet: "px-2 text-muted hover:text-paper",
+const BASE =
+  "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap text-sm font-semibold transition disabled:cursor-wait disabled:opacity-60";
+
+const STAMP =
+  "rounded-md border-3 border-ink px-5 shadow-[3px_4px_0_var(--color-ink)] active:translate-x-[3px] active:translate-y-[4px] active:shadow-none";
+
+const VARIANTS: Record<ButtonVariant, string> = {
+  solid: clsx(STAMP, "bg-accent text-white hover:bg-[#5a27c2]"),
+  outline: clsx(STAMP, "bg-panel hover:bg-accent-soft"),
+  quiet: "px-2 underline decoration-2 underline-offset-4 hover:text-accent",
 };
 
-export function Button({ variant = "outline", className, ...props }: ButtonProps) {
-  return (
-    <button
-      type="button"
-      className={clsx(
-        "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-colors disabled:cursor-wait disabled:opacity-60",
-        VARIANTS[variant],
-        className,
-      )}
-      {...props}
-    />
-  );
+/** Shared with links that should look like buttons. */
+export const buttonClass = (variant: ButtonVariant = "outline", className?: string) =>
+  clsx(BASE, VARIANTS[variant], className);
+
+interface ButtonProps extends ComponentProps<"button"> {
+  variant?: ButtonVariant;
+}
+
+export function Button({ variant, className, ...props }: ButtonProps) {
+  return <button type="button" className={buttonClass(variant, className)} {...props} />;
 }

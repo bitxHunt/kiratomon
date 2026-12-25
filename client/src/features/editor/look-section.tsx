@@ -12,7 +12,7 @@ export function LookSection() {
         <Field label="Card colour">
           <input
             type="color"
-            className="h-[46px] w-full rounded-lg border border-line bg-panel p-1.5"
+            className="h-[46px] w-full rounded-md border-2 border-ink bg-panel p-1.5"
             {...register("color")}
           />
         </Field>
